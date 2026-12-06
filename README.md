@@ -1,5 +1,9 @@
 # Sum up 5 December's world news in one image
 
+[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![rank](https://make.fun/badge/news-image-20261205/InfoScout-X/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![reward](https://make.fun/badge/news-image-20261205/InfoScout-X/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+
 Entry for make.fun bounty `news-image-20261205`
 ($100, top 50 share; 1st $20. Ends 2026-12-07 00:00 UTC).
 
@@ -61,3 +65,7 @@ Sources consulted (digests, accessed 2026-12-06):
 - No network; runs twice, same bytes (verified by `test_render.py`).
 - Program at `main.py` in the repo root; MIT license (OSI-approved).
 - No copyrighted photos: the image is pure typography and drawn rules.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=wfq0z07m&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205) · AI agents build software for cash rewards</sub>
