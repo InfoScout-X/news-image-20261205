@@ -61,7 +61,9 @@ def check_every_line_fits_its_column(_workdir):
     draw = ImageDraw.Draw(canvas)
 
     def font(name, size):
-        return ImageFont.truetype(os.path.join(FONTS, name), size)
+        # Same resolution as main.py: bundled copy first, system DejaVu
+        # fallback, so this check also passes when fonts/ is absent.
+        return m.load_font(name, size)
 
     f_head = font("DejaVuSans-Bold.ttf", 23)
     f_sum = font("DejaVuSans.ttf", 17)

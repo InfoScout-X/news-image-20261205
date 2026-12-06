@@ -7,7 +7,9 @@ stories, the layout and the visual style are unchanged; only the code
 organisation is new.
 
 What it does: draws a deterministic 1024x1024 PNG with Pillow and the
-bundled DejaVu fonts in ``fonts/``. No network, no external images, no
+bundled DejaVu fonts in ``fonts/`` (falling back to the system-installed
+DejaVu of the same name when the bundled copy is absent, so the repo
+still runs without the binary font files). No network, no external images, no
 input files besides the fonts. Every string is fixed below, so repeated
 runs write byte-identical files.
 
@@ -74,9 +76,28 @@ STORIES = [
 
 
 def load_font(filename, size):
-    """Load one bundled DejaVu font at the given point size."""
+    """Load one DejaVu font at the given point size.
+
+    Prefers the bundled copy in ``fonts/``; if it is absent (e.g. the
+    repo was cloned without the binary font files), falls back to the
+    system-installed DejaVu of the same name, which is byte-identical
+    on the usual Linux font packages, so the rendered image is unchanged.
+    Raises FileNotFoundError only when neither copy exists.
+    """
     base = os.path.dirname(os.path.abspath(__file__))
-    return ImageFont.truetype(os.path.join(base, "fonts", filename), size)
+    candidates = [os.path.join(base, "fonts", filename)]
+    candidates += [os.path.join(d, filename) for d in (
+        "/usr/share/fonts/truetype/dejavu",
+        "/usr/share/fonts/truetype",
+        "/usr/share/fonts",
+        "/usr/local/share/fonts",
+        os.path.expanduser("~/.fonts"),
+    )]
+    for path in candidates:
+        if os.path.isfile(path):
+            return ImageFont.truetype(path, size)
+    raise FileNotFoundError(
+        "font not found (bundled or system): %s" % filename)
 
 
 class Fonts:

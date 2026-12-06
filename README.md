@@ -9,8 +9,10 @@ Entry for make.fun bounty `news-image-20261205`
 newspaper front page — masthead, date line, one lead story and five more
 stories, each with a region tag, a bold headline and a one-sentence
 summary — and writes it to `/output/entry.png`. No network, no external
-files except the bundled DejaVu fonts in `fonts/` (freely licensed,
-redistributable). Fixed strings and a fixed layout, so two runs write
+files except the DejaVu fonts: bundled in `fonts/` (freely licensed,
+redistributable), with a fallback to the system-installed DejaVu of the
+same name when the bundled copy is absent, so the repo still runs
+without the binary font files. Fixed strings and a fixed layout, so two runs write
 identical bytes.
 
 ## Run
